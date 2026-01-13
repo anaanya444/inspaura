@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: inspaura-db
+    environment:
+      MYSQL_DATABASE: inspaura
+      MYSQL_ROOT_PASSWORD: inspaura_password
+      MYSQL_USER: inspaura
+      MYSQL_PASSWORD: inspaura_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - inspaura-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: inspaura-backend
+    environment:
+      DATABASE_URL: jdbc:mysql://mysql:3306/inspaura?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+      DATABASE_USERNAME: inspaura
+      DATABASE_PASSWORD: inspaura_password
+      DATABASE_DRIVER: com.mysql.cj.jdbc.Driver
+      HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
+      CORS_ORIGINS: http://localhost:3000,http://localhost:80,http://frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - inspaura-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: inspaura-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - inspaura-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  inspaura-network:
+    driver: bridge

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules
+package-lock.json
+
+# Production
+dist
+build
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Java
+target/
+*.class
+*.jar
+*.war
+
+# Database
+*.db
+*.sqlite
+
+# Docker
+docker-compose.override.yml

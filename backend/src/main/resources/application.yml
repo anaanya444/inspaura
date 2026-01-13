@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: inspaura-backend
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/inspaura?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:com.mysql.cj.jdbc.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: ${HIBERNATE_DIALECT:org.hibernate.dialect.MySQLDialect}
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=300s
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  exposed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
+
+jwt:
+  secret: ${JWT_SECRET:inspaura-secret-key-change-this-in-production-make-it-at-least-256-bits-long-for-security}
+  expiration: 86400000  # 24 hours in milliseconds
+
+logging:
+  level:
+    com.inspaura: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
