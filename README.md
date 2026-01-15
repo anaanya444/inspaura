@@ -132,38 +132,6 @@ inspaura/
 └── README.md
 ```
 
-## API Endpoints
-
-### Images
-- `GET /api/images` - Get all images (paginated)
-- `POST /api/images/search` - Search images
-- `GET /api/images/{id}` - Get image by ID
-- `POST /api/images` - Create new image
-- `POST /api/images/{id}/save` - Save image
-- `DELETE /api/images/{id}/save` - Unsave image
-- `GET /api/images/top` - Get top images
-- `DELETE /api/images/{id}` - Delete image
-
-### Collections
-- `GET /api/collections` - Get all collections
-- `GET /api/collections/{id}` - Get collection by ID
-- `POST /api/collections` - Create collection
-- `POST /api/collections/{collectionId}/images/{imageId}` - Add image to collection
-- `DELETE /api/collections/{collectionId}/images/{imageId}` - Remove image from collection
-- `DELETE /api/collections/{id}` - Delete collection
-
-## Color Palette
-
-The app uses a beautiful nude/blush color scheme:
-
-- Primary: `#E8C4BC` (Nude Pink)
-- Primary Light: `#F5E6E3` (Light Blush)
-- Primary Dark: `#D4A89F` (Deep Nude)
-- Background: `#FFF8F5` (Cream)
-- Taupe: `#C9ADA7`
-- Rose: `#F2D7D5`
-- Mauve: `#D8C2BD`
-
 ## Performance Features
 
 - Client-side caching with 5-minute TTL
